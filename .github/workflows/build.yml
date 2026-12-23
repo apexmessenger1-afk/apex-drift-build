@@ -1,0 +1,15 @@
+name: Android APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          docker run --rm -v "$PWD":/root/src -w /root/src notfl3/cargo-apk \
+            sh -c "cargo update -p fontdue --precise 0.9.2 && cargo quad-apk build"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: apex-drift-apk
+          path: target/android-artifacts/debug/apk/*.apk
+          if-no-files-found: error

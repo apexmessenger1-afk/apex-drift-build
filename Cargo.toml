@@ -1,0 +1,16 @@
+[package]
+name = "apex-drift"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+
+[profile.dev]
+opt-level = 3
+
+[package.metadata.android]
+assets = "assets/"
+
+[package.metadata.android.activity_attributes]
+"android:screenOrientation" = "sensorLandscape"
